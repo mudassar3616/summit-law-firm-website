@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Summit Law Firm — Practice Website</title>
+<meta name="description" content="Responsive law firm practice website with practice-area search, consultation form validation and FAQ accordion. Sample data only.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="#">Summit<span>Law</span></a>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+  <nav id="mainNav">
+    <a href="#practice">Practice Areas</a>
+    <a href="#process">Process</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn-small" href="#consult">Book Consultation</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Sample / practice website — not a real firm</p>
+      <h1>Clear legal guidance, without the confusion.</h1>
+      <p>Explore sample practice areas, see how a consultation works, and try the booking form. All names, prices and details on this page are sample data for practice only.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#practice">Explore Practice Areas</a>
+        <a class="btn btn-ghost" href="#consult">Request a Consultation</a>
+      </div>
+      <ul class="stats">
+        <li><strong>6</strong><span>Sample practice areas</span></li>
+        <li><strong>3</strong><span>Simple steps</span></li>
+        <li><strong>100%</strong><span>Sample data</span></li>
+      </ul>
+    </div>
+    <aside class="hero-card" aria-label="Sample consultation summary">
+      <h2>First consultation</h2>
+      <p>What a typical first meeting covers:</p>
+      <ul>
+        <li>Your situation in plain language</li>
+        <li>Documents you may need</li>
+        <li>Possible next steps and timelines</li>
+      </ul>
+      <p class="note">Sample information only — this is not legal advice.</p>
+    </aside>
+  </section>
+
+  <section id="practice" class="section">
+    <div class="section-head">
+      <h2>Practice Areas</h2>
+      <p>Search or filter the sample services below.</p>
+    </div>
+    <div class="toolbar">
+      <label class="search-box">
+        <span>Search</span>
+        <input type="search" id="areaSearch" placeholder="e.g. family, property, business">
+      </label>
+      <div class="filters" role="group" aria-label="Filter practice areas">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="personal">Personal</button>
+        <button class="chip" data-filter="business">Business</button>
+        <button class="chip" data-filter="property">Property</button>
+      </div>
+    </div>
+    <div class="grid" id="areaGrid"></div>
+    <p class="empty" id="areaEmpty" hidden>No sample practice area matches your search. Try another keyword.</p>
+  </section>
+
+  <section id="process" class="section section-alt">
+    <div class="section-head"><h2>How It Works</h2><p>A simple sample process for new clients.</p></div>
+    <div class="grid grid-3">
+      <article class="card"><span class="step">1</span><h3>Share your case</h3><p>Send a short summary through the consultation form below.</p></article>
+      <article class="card"><span class="step">2</span><h3>Meet &amp; review</h3><p>Discuss documents, options and likely timelines in plain language.</p></article>
+      <article class="card"><span class="step">3</span><h3>Agree next steps</h3><p>Leave with a clear written plan and what happens next.</p></article>
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <div class="section-head"><h2>Frequently Asked Questions</h2></div>
+    <div class="faq">
+      <button class="faq-q" aria-expanded="false">Is this a real law firm?<span>+</span></button>
+      <div class="faq-a" hidden><p>No. This is a practice website built for learning. Every name and detail is sample data.</p></div>
+      <button class="faq-q" aria-expanded="false">What should I bring to a first meeting?<span>+</span></button>
+      <div class="faq-a" hidden><p>In a real setting, bring any contracts, notices or letters related to your matter, plus a short timeline of events.</p></div>
+      <button class="faq-q" aria-expanded="false">Does the form send my details anywhere?<span>+</span></button>
+      <div class="faq-a" hidden><p>No. The form only validates your input in the browser and shows a confirmation message. Nothing is sent or stored.</p></div>
+    </div>
+  </section>
+
+  <section id="consult" class="section section-alt">
+    <div class="section-head"><h2>Request a Consultation</h2><p>Demo form with JavaScript validation — nothing is submitted.</p></div>
+    <form id="consultForm" novalidate>
+      <label>Full name<input type="text" id="fName" autocomplete="name" placeholder="Your name"></label>
+      <label>Email<input type="email" id="fEmail" autocomplete="email" placeholder="you@example.com"></label>
+      <label>Practice area
+        <select id="fArea">
+          <option value="">Select an area…</option>
+          <option>Family Law</option><option>Corporate Law</option><option>Property Law</option>
+          <option>Employment Law</option><option>Tax Advisory</option><option>Civil Litigation</option>
+        </select>
+      </label>
+      <label>Preferred date<input type="date" id="fDate"></label>
+      <label class="full">Brief summary<textarea id="fMsg" rows="4" placeholder="Briefly describe your matter (sample text only)"></textarea></label>
+      <p class="form-error full" id="formError" role="alert"></p>
+      <p class="form-success full" id="formSuccess" role="status"></p>
+      <button class="btn full" type="submit">Send Request (Demo)</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Summit Law</strong> — practice project. Sample data only, not a real business and not legal advice.</p>
+  <p>Built with HTML, CSS and JavaScript.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
